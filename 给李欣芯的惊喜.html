@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>给李欣芯的一封会发光的情书</title>
+  <meta name="description" content="一封来自薛椿霖的会发光的情书" />
+  <style>
+    :root{
+      --bg:#0e0f14;
+      --bg-soft:#141622;
+      --fg:#f5f7ff;
+      --muted:#c7c9d1;
+      --accent:#ff6b9b;
+      --accent-2:#8ac6ff;
+      --card:rgba(255,255,255,.06);
+      --glass:rgba(255,255,255,.08);
+      --radius:18px;
+    }
+    html,body{height:100%;}
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','PingFang SC','Hiragino Sans GB','Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,'Helvetica Neue',Arial,sans-serif;
+      color:var(--fg);
+      background:radial-gradient(1200px 800px at 100% -10%,#1a1c2b,var(--bg));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+    }
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:24px;
+      padding:24px 20px 120px;
+      position:relative;
+    }
+    .glass{
+      backdrop-filter:blur(12px) saturate(120%);
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:var(--radius);
+      box-shadow:0 10px 30px rgba(0,0,0,.35)
+    }
+    header{
+      width:min(820px,92vw);
+      text-align:center;
+      padding:28px 18px;
+      position:relative;
+    }
+    header h1{
+      font-size:clamp(28px,5.8vw,46px);
+      margin:0;
+      letter-spacing:.5px;
+    }
+    header p{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .gate{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:16px;
+      margin-top:10px;
+    }
+    .btn{
+      appearance:none;
+      border:none;
+      padding:14px 22px;
+      border-radius:999px;
+      font-size:17px;
+      color:#0b0b0e;
+      font-weight:700;
+      letter-spacing:.3px;
+      cursor:pointer;
+      transition:.2s transform,.2s box-shadow;
+      background:linear-gradient(180deg,#ffd1e1,#ff8abb 60%,#ff6b9b);
+      box-shadow:0 10px 20px rgba(255,107,155,.35),inset 0 0 0 1px rgba(255,255,255,.35);
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn-alt{
+      background:linear-gradient(180deg,#cbe6ff,#94ccff 60%,#66b3ff);
+      box-shadow:0 10px 20px rgba(102,179,255,.35),inset 0 0 0 1px rgba(255,255,255,.35)
+    }
+    .hint{
+      font-size:13px;
+      color:var(--muted);
+    }
+    .card{
+      width:min(820px,92vw);
+      padding:20px;
+      position:relative;
+    }
+    .card .inner{
+      padding:20px;
+      border-radius:calc(var(--radius) - 4px);
+      background:linear-gradient(to bottom right,rgba(255,255,255,.06),rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .heart{
+      width:64px;
+      height:64px;
+      display:grid;
+      place-items:center;
+      margin:0 auto 4px;
+      position:relative;
+    }
+    .heart::before,
+    .heart::after{
+      content:"";
+      position:absolute;
+      width:32px;
+      height:52px;
+      background:radial-gradient(20px 26px at 50% 30%,#fff8,#fff0),
+                 conic-gradient(from 210deg at 50% 65%,#ff9ac0,#ff6b9b,#ff3f82,#ff9ac0);
+      border-radius:24px 24px 0 0;
+      transform:rotate(-45deg);
+      left:19px;
+      top:6px;
+      box-shadow:0 4px 18px rgba(255,107,155,.55);
+    }
+    .heart::after{
+      transform:rotate(45deg);
+      left:13px;
+    }
+    .type{
+      font-size:clamp(17px,4.2vw,20px);
+      line-height:1.9;
+      white-space:pre-wrap;
+      word-break:break-word;
+    }
+    .caret{
+      display:inline-block;
+      width:1px;
+      height:1em;
+      background:#fff;
+      animation:blink 1s steps(1,end) infinite;
+      vertical-align:-0.15em;
+    }
+    @keyframes blink{50%{opacity:0}}
+
+    .timeline{
+      display:grid;
+      gap:14px;
+      margin-top:6px;
+    }
+    .item{
+      display:grid;
+      grid-template-columns:86px 1fr;
+      gap:12px;
+      align-items:start;
+    }
+    .date{
+      font-weight:700;
+      color:#b9c0ff;
+      font-size:13px;
+    }
+    .bubble{
+      padding:12px 14px;
+      border-radius:16px;
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.08);
+      font-size:13px;
+      color:var(--muted);
+      text-align:left;
+    }
+
+    .cta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin-top:8px;
+    }
+    .no{opacity:.7}
+
+    .float{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:-1;
+    }
+    .petal{
+      position:absolute;
+      width:10px;
+      height:16px;
+      background:radial-gradient(circle at 70% 30%,#fff8 10%,#fff0 40%),
+                 linear-gradient(180deg,#ffd6e6,#ff6ea3);
+      border-radius:60% 60% 60% 60%;
+      opacity:.6;
+      filter:blur(.2px);
+    }
+
+    .final{
+      position:fixed;
+      inset:0;
+      display:none;
+      place-items:center;
+      background:radial-gradient(1000px 700px at 50% -10%,#1b1e2f,#0d0f14);
+    }
+    .final.show{display:grid}
+    .final .msg{
+      max-width:92vw;
+      width:740px;
+      text-align:center;
+      padding:28px;
+      border-radius:24px;
+      background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .final h2{
+      margin:0 0 8px;
+      font-size:clamp(26px,6vw,36px);
+    }
+
+    .tip{
+      font-size:12px;
+      color:#aeb2c7;
+      text-align:center;
+      margin-top:4px;
+    }
+    footer{
+      position:fixed;
+      bottom:10px;
+      width:100%;
+      display:grid;
+      place-items:center;
+      opacity:.7;
+      font-size:10px;
+      color:#777c96;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="glass">
+      <div class="heart" aria-hidden="true"></div>
+      <h1 id="title">给 <span id="name">李欣芯</span> 的一封会发光的情书</h1>
+      <p id="subtitle">你好，李欣芯，这里是薛椿霖，请你为我停一下时间，看完这一封认真写给你的话。</p>
+      <div class="gate">
+        <button id="startBtn" class="btn" aria-label="开始">点我开启</button>
+        <div class="hint">（在 iPhone 上，请先点一下“点我开启”，动画和文字才会出现 ✨）</div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="inner">
+        <div id="letter" class="type" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="inner">
+        <h3 style="margin:6px 0 10px; font-size:18px; color:#cfe2ff">关于我们的一点点心事</h3>
+        <div id="timeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="inner" style="text-align:center">
+        <h3 style="margin:6px 0 6px; font-size:18px; color:#ffd0e2">最后一个正式问题</h3>
+        <p style="margin:0 0 14px; color:var(--muted)">如果你的心里，也有一点点和我一样的悸动，那就把答案交给我吧。</p>
+        <div class="cta">
+          <button class="btn" id="yesBtn">我愿意，薛椿霖 💗</button>
+          <button class="btn btn-alt no" id="noBtn">我再想一想…</button>
+        </div>
+        <div class="tip">（点“我愿意”，会看到属于我们的那一小团烟花 🎆）</div>
+      </div>
+    </section>
+
+    <canvas id="confetti" class="float" aria-hidden="true"></canvas>
+    <div id="petals" aria-hidden="true"></div>
+  </div>
+
+  <div class="final" id="final">
+    <div class="msg glass">
+      <h2 id="finalTitle">此后漫长岁月，请多多指教，李欣芯。</h2>
+      <p id="finalSub" style="margin:4px 0 0; color:#cfd3e6">From 薛椿霖 · <span id="today"></span></p>
+    </div>
+  </div>
+
+
+
+  <audio id="bgm" preload="auto" loop>
+    <source src="做我老婆好不好.mp3" type="audio/mpeg" />
+  </audio>
+
+
+  <script>
+    const CONFIG = {
+      recipientName: '李欣芯',
+      senderName: '薛椿霖',
+      letter: [
+        '你好：李欣芯，这里是薛椿霖，来自于薛某人写完程序后的奇思妙想。',
+        '时间如同白驹过隙，真快啊，过往历历在目，我们已经相识了一个多月了。从刚开始的青涩害羞，到后来的无话不说，兴许以后，我们还会走向甜蜜和幸福。',
+        '缘分让人生充满了奇妙。我们在一个莫名其妙的时间，遇到了莫名其妙的彼此，发生了莫名其妙却又刚刚好的故事。你很多次问我：不觉得奇怪吗？',
+        '我当然觉得奇怪。奇怪于在如此短的时间里，我们的心竟然可以贴得这么近。网上说人和人之间有磁场存在：有的人见三百次也没用，有的人见三次就够了。',
+        '日子和谁过，怎么可能一样呢？有些人不管认识多久依然亲密不起来，而有的人第一眼就成了最好的彼此，一个眼神就能心照不宣。所以，交朋友和谈恋爱一样，全靠缘分，这和一时冲动无关。',
+        '如果喜欢可以靠时间堆出来，那世界上任何两个人都能相爱。但事实不是这样。我更惊叹的是，这样的缘分，会落在我身上，落在一个普通而平凡的小男孩身上。',
+        '我曾以为，这个世界已经糟糕到让我失去爱人的能力。直到你出现，我那颗平静得有些麻木的心，又重新起了涟漪。和你聊天，和你分享生活，我真的闻到了幸福的味道。',
+        '所以我想紧紧抓住它的尾巴，不让它轻易溜走。命运的力量总是让人无法抵抗，我始终相信：我遇见谁、和谁有故事，都是上天给的安排。',
+        '我不想刻意抵抗这份缘分，也希望你不会。我更希望，这段感情是我苦尽甘来后的礼物，而不是又一次对我的捶打。',
+        '有人说：“未完成的课题会重复出现，直到你给出新的回应为止。”这一次，我想给出一个不再逃避的回应——',
+        '李欣芯，你愿意和薛椿霖，一起把这份莫名其妙又刚刚好的缘分，好好走下去吗？'
+      ],
+      timeline: [
+        { date: '那时候', text: '我们还很青涩，小心翼翼地聊天，连多一个表情都要犹豫很久。' },
+        { date: '慢慢地', text: '话题变长了，分享变多了，彼此开始习惯在对方那里结束一天。' },
+        { date: '再后来', text: '有些心事，只想说给对方听，开心的第一时间想分享，难过也知道有人会听。' },
+        { date: '就是现在', text: '我用这种有点“专业”的方式，认真又笨拙地向你告白。' }
+      ]
+    }
+
+    const $ = s => document.querySelector(s)
+    const todayStr = () => {
+      const d = new Date()
+      return d.toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit'})
+    }
+
+    $('#name').textContent = CONFIG.recipientName
+    $('#today').textContent = todayStr()
+    $('#title').innerHTML = `给 <span id="name">${CONFIG.recipientName}</span> 的一封会发光的情书`
+
+    async function typeLines(el, lines, speed=32){
+      for (let i=0;i<lines.length;i++){
+        await typeOne(el, lines[i], speed)
+        if(i < lines.length-1){
+          el.appendChild(document.createElement('br'))
+          el.appendChild(document.createElement('br'))
+        }
+      }
+    }
+    function typeOne(el, text, speed){
+      return new Promise(resolve=>{
+        const frag = document.createDocumentFragment()
+        const span = document.createElement('span')
+        frag.appendChild(span)
+        const caret = document.createElement('span')
+        caret.className = 'caret'
+        frag.appendChild(caret)
+        el.appendChild(frag)
+        let i=0
+        const timer = setInterval(()=>{
+          if(i < text.length){
+            span.textContent += text[i++]
+          }else{
+            caret.remove()
+            clearInterval(timer)
+            resolve()
+          }
+        }, speed)
+      })
+    }
+
+    function renderTimeline(list){
+      const wrap = $('#timeline')
+      wrap.innerHTML = ''
+      list.forEach(({date,text})=>{
+        const row = document.createElement('div')
+        row.className = 'item'
+        row.innerHTML = `<div class="date">${date}</div><div class="bubble">${text}</div>`
+        wrap.appendChild(row)
+      })
+    }
+
+    function petals(){
+      const container = $('#petals')
+      container.className = 'float'
+      for(let i=0;i<34;i++){
+        const p = document.createElement('div')
+        p.className = 'petal'
+        resetPetal(p,true)
+        container.appendChild(p)
+        animatePetal(p)
+      }
+    }
+    function resetPetal(el,first=false){
+      const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0)
+      const vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0)
+      el.style.left = Math.random()*vw + 'px'
+      el.style.top = (first ? Math.random()*vh : -20) + 'px'
+      el.style.opacity = 0.3 + Math.random()*0.6
+      el.dataset.speed = 0.5 + Math.random()*1.2
+      el.dataset.swing = Math.random()*2 + 1
+    }
+    function animatePetal(el){
+      let t=0
+      function step(){
+        const y = parseFloat(el.style.top)
+        const s = parseFloat(el.dataset.speed)
+        const w = parseFloat(el.dataset.swing)
+        t += 0.02
+        el.style.top = (y + s) + 'px'
+        el.style.transform = `translateX(${Math.sin(t)*8*w}px) rotate(${t*30}deg)`
+        if(y > window.innerHeight + 30) resetPetal(el)
+        el._raf = requestAnimationFrame(step)
+      }
+      step()
+    }
+
+    function confettiBurst(){
+      const cvs = $('#confetti')
+      const ctx = cvs.getContext('2d')
+      const dpr = window.devicePixelRatio || 1
+      function resize(){
+        cvs.width = innerWidth * dpr
+        cvs.height = innerHeight * dpr
+        ctx.setTransform(dpr,0,0,dpr,0,0)
+      }
+      resize()
+      window.addEventListener('resize', resize)
+
+      const pieces = []
+      for(let i=0;i<200;i++){
+        pieces.push({
+          x: Math.random()*innerWidth,
+          y: -10 - Math.random()*innerHeight,
+          r: 2+Math.random()*4,
+          s: 1+Math.random()*2.5,
+          a: Math.random()*Math.PI*2,
+        })
+      }
+      let running = true
+      ;(function loop(){
+        if(!running) return
+        ctx.clearRect(0,0,innerWidth,innerHeight)
+        for(const p of pieces){
+          p.y += p.s
+          p.x += Math.sin(p.a += 0.03)
+          ctx.beginPath()
+          ctx.arc(p.x,p.y,p.r,0,Math.PI*2)
+          ctx.fillStyle = `hsl(${(p.y/innerHeight)*360},90%,60%)`
+          ctx.fill()
+          if(p.y > innerHeight + 10){
+            p.y = -10
+            p.x = Math.random()*innerWidth
+          }
+        }
+        requestAnimationFrame(loop)
+      })()
+      setTimeout(()=>{
+        running = false
+        ctx.clearRect(0,0,innerWidth,innerHeight)
+      },4000)
+    }
+
+    let started = false
+    $('#startBtn').addEventListener('click', async ()=>{
+      if(started) return
+      started = true
+
+      const bgm = $('#bgm')
+      if(bgm && bgm.play){
+        try{ await bgm.play() }catch(e){}
+      }
+      petals()
+      typeLines($('#letter'), CONFIG.letter)
+      renderTimeline(CONFIG.timeline)
+      $('.gate').style.display = 'none'
+    })
+
+    $('#yesBtn').addEventListener('click', ()=>{
+      confettiBurst()
+      const panel = $('#final')
+      $('#finalTitle').textContent = `谢谢你愿意选择我，李欣芯。`
+      panel.classList.add('show')
+    })
+
+    $('#noBtn').addEventListener('click', ()=>{
+      const btn = $('#noBtn')
+      const dx = (Math.random()*2 - 1) * 16
+      const dy = (Math.random()*2 - 1) * 10
+      btn.style.transform = `translate(${dx}px,${dy}px)`
+    })
+  </script>
+</body>
+</html>
+
